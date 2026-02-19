@@ -1,0 +1,6 @@
+.git/
+.vscode/
+Dockerfile
+.DS_Store
+example_*.png
+*.md

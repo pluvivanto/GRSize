@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="pico.pumpkin.min.css">
+  <style>
+    body {
+      width: 280px;
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <hgroup>
+      <h2>GRSize</h2>
+      <p>Extension Settings</p>
+    </hgroup>
+
+    <label for="debugMode">
+      <input type="checkbox" id="debugMode" role="switch">
+      Enable Debug Logging
+    </label>
+
+    <button id="save">Save Settings</button>
+
+    <p id="status" style="text-align: center; font-size: 0.8rem; min-height: 1.2rem; margin: 0;"></p>
+
+    <hr />
+
+    <footer style="text-align: center;">
+      <div style="font-size: 0.65rem; color: var(--pico-muted-color); line-height: 1.2; margin-bottom: 0.5rem;">
+        This extension only works on public repositories. No data is sent to external servers.
+      </div>
+      <div style="font-size: 0.6rem; color: var(--pico-muted-color);">
+        <a href="https://www.flaticon.com/free-icons/cool" title="cool icons" target="_blank" class="secondary">Cool icons by BZZRINCANTATION - Flaticon</a>
+      </div>
+    </footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+
+</html>
