@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "GRSize",
-  "version": "1.1",
+  "version": "1.2",
   "description": "See GitHub repository sizes before you clone.",
   "icons": {
     "32": "icon_32.png",

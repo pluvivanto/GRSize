@@ -1,3 +1,7 @@
+if (typeof browser === "undefined") {
+  var browser = chrome;
+}
+
 const GITHUB_API_URL = 'https://api.github.com/repos';
 
 // --- UTILS ---
@@ -134,8 +138,7 @@ function generateHTML(data) {
 function injectSize(data) {
   if (document.getElementById('github-repo-size-info')) return;
 
-  const sidebar = document.querySelector('.Layout-sidebar');
-  const aboutSection = Array.from(sidebar?.querySelectorAll('.BorderGrid-row') || [])
+  const aboutSection = Array.from(document.querySelectorAll('.BorderGrid-row'))
     .find(row => row.querySelector('h2')?.textContent.trim() === 'About');
 
   if (!aboutSection) return;
@@ -173,7 +176,7 @@ async function run() {
 
 document.addEventListener('turbo:load', run);
 new MutationObserver(() => {
-  if (document.querySelector('.Layout-sidebar') && !document.getElementById('github-repo-size-info')) run();
+  if (document.querySelector('.BorderGrid') && !document.getElementById('github-repo-size-info')) run();
 }).observe(document.documentElement, { childList: true, subtree: true });
 
 run();

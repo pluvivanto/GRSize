@@ -1,3 +1,7 @@
+if (typeof browser === "undefined") {
+  var browser = chrome;
+}
+
 function saveSettings() {
   const debugMode = document.getElementById('debugMode').checked;
 
