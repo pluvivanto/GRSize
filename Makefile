@@ -15,8 +15,10 @@ lint: image
 build: lint
 	mkdir -p $(OUTPUT_DIR)
 	$(DOCKER) run --rm -v "$(OUTPUT_DIR):/app/web-ext-artifacts" $(IMAGE_NAME) build \
-		--artifacts-dir web-ext-artifacts \
-		--overwrite-dest
+		--artifacts-dir web-ext-artifacts
+
+sign: build
+	web-ext sign --source-dir . --artifacts-dir $(OUTPUT_DIR) --channel=listed
 
 clean:
 	rm -vrf $(OUTPUT_DIR)
